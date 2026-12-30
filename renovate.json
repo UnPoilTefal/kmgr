@@ -3,5 +3,27 @@
   "extends": [
     "github>UnPoilTefal/renovate-config",
     "github>UnPoilTefal/renovate-config:automerge-niveau-a"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Image d'outils de l'adhésion night-shift (toolImage)",
+      "managerFilePatterns": ["/^\\.night-shift/opt-in\\.yaml$/"],
+      "matchStrings": [
+        "(?:^|\\n)toolImage:[ \\t]*[\"']?(?<depName>[^\\s\"':@]+):(?<currentValue>[^\\s\"'@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "night-shift : l'action zone-check et l'image d'outils montent dans la même PR",
+      "matchPackageNames": [
+        "UnPoilTefal/night-shift",
+        "ghcr.io/unpoiltefal/night-shift-go"
+      ],
+      "groupName": "night-shift",
+      "minimumGroupSize": 2
+    }
   ]
 }
