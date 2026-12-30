@@ -17,13 +17,14 @@
   ],
   "packageRules": [
     {
-      "description": "night-shift : l'action zone-check et l'image d'outils montent dans la même PR",
+      "description": "night-shift : l'action zone-check et l'image d'outils montent dans la même PR, fusionnée après relecture humaine",
       "matchPackageNames": [
         "UnPoilTefal/night-shift",
         "ghcr.io/unpoiltefal/night-shift-go"
       ],
       "groupName": "night-shift",
-      "minimumGroupSize": 2
+      "minimumGroupSize": 2,
+      "automerge": false
     }
   ]
 }
